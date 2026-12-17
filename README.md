@@ -7,6 +7,13 @@ A Streamlit-based credit modeling tool that simulates revolver mechanics, intere
 As interest rates have remained structurally higher, revolving credit facilities have shifted from being a low-cost liquidity backstop to a meaningful driver of interest expense, covenant risk, and capital allocation decisions. Many simplified credit models fail to capture how floating-rate exposure, unused commitment fees, hedging strategies, and covenant thresholds interact dynamically as rates change. This project was built to model those interactions explicitly and evaluate how revolver economics and downside risk evolve under realistic interest-rate shock scenarios.
 
 
+## Results at a Glance
+
+![Interest cost under rate shocks](assets/interest_by_rate_shock.svg)
+
+- A +100bps shock raises revolver interest by about **14%** ($8,050 to $9,200) over the forecast period
+- Unused-commitment fees are the bigger cost driver, and DSCR stays above **5.5x** in every scenario, so covenants hold
+
 ## Live App
 https://revolving-credit-facility---interest-rate-exposure-model-vjwou.streamlit.app
 
