@@ -2,6 +2,8 @@
 
 **Skills:** Python (pandas, Plotly, openpyxl) · Streamlit · revolver mechanics · interest rate swaps · DSCR testing
 
+**Keywords:** Revolving credit facility · Interest rate risk · Hedging · Debt service coverage · Treasury management
+
 **[Live app](https://revolving-credit-facility---interest-rate-exposure-model-vjwou.streamlit.app)**
 
 I built a corporate revolver that draws and repays automatically from a cash forecast, then charges floating-rate interest, fees on the unused amount and a swap on part of the balance. I ran it under four rate cases to see what actually drives the cost.
