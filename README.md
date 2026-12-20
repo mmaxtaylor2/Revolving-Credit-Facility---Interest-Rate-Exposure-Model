@@ -1,37 +1,35 @@
-# Revolving Credit Facility & Interest Rate Exposure Model
+# Revolving Credit Facility & Interest Rate Exposure
+
+**Skills:** Python (pandas, Plotly, openpyxl) · Streamlit · revolver mechanics · interest rate swaps · DSCR testing
 
 **[Live app](https://revolving-credit-facility---interest-rate-exposure-model-vjwou.streamlit.app)**
 
-Simulates a corporate revolver: automatic draws and repayments, floating-rate interest, unused commitment fees, a swap hedge, and DSCR covenant tests under rate shocks.
+I built a corporate revolver that draws and repays automatically from a cash forecast, then charges floating-rate interest, fees on the unused amount and a swap on part of the balance. I ran it under four rate cases to see what actually drives the cost.
 
 ![Interest cost under rate shocks](assets/interest_by_rate_shock.svg)
 
-## Results
+**What I found**
+- **A +100 bps shock raises revolver interest by about 14%,** from $8,050 to $9,200 over the forecast
+- **Fees on the unused commitment cost far more than interest** at this level of borrowing ($174K vs. about $8K)
+- **DSCR never drops below 5.5x,** even in the +100 bps case, so the lender tests hold
 
-- **A +100 bps shock raises revolver interest by about 14%** ($8,050 to $9,200) over the forecast period
-- **Unused commitment fees are the bigger cost driver** at this level of usage
-- **Covenants hold:** DSCR stays above 5.5x in every scenario
-
-## How It Works
-
-1. **Inputs:** revolver terms (base rate, spread, fees, limit, cash target)
-2. **Revolver:** a liquidity forecast drives automatic draws and repayments
-3. **Costs:** interest on the drawn balance plus fees on the unused portion
-4. **Hedge:** a fixed-rate swap covers a chosen share of the balance
-5. **Covenants:** DSCR is tested under base, +25, +50 and +100 bps cases, with Excel export per scenario
-
-## Run It
-
+**Run it:**
 ```bash
 cd revolver-model
 pip install streamlit pandas plotly openpyxl
 streamlit run ui/streamlit_app.py
 ```
 
-```
-revolver-model/model/     financial logic and scenarios
-revolver-model/ui/        Streamlit app
-revolver-model/outputs/   Excel exports
-```
+**Notes:** the four cases are base, +25, +50 and +100 bps, each exported to Excel in `revolver-model/outputs/`. Design notes: [METHODOLOGY.md](METHODOLOGY.md).
 
-Feature list and full design notes: [METHODOLOGY.md](METHODOLOGY.md)
+## Pipeline
+
+```mermaid
+flowchart LR
+    S0["Facility terms<br/>rate, spread, fees"]
+    S1["Cash forecast"]
+    S2["Auto draws<br/>and repayments"]
+    S3["Interest, fees<br/>and swap"]
+    S4["DSCR tests<br/>4 rate cases"]
+    S0 --> S1 --> S2 --> S3 --> S4
+```
