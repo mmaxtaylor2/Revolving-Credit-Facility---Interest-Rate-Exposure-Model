@@ -1,8 +1,6 @@
 # Revolving Credit Facility & Interest Rate Exposure
 
-**Skills:** Python (pandas, Plotly, openpyxl) · Streamlit · revolver mechanics · interest rate swaps · DSCR testing
-
-**Keywords:** Revolving credit facility · Interest rate risk · Hedging · Debt service coverage · Treasury management
+**Skills:** Python (pandas, Plotly, openpyxl) · Streamlit · revolver mechanics · interest rate swaps · DSCR testing · revolving credit facility · interest rate risk · hedging
 
 **[Live app](https://revolving-credit-facility---interest-rate-exposure-model-vjwou.streamlit.app)**
 
